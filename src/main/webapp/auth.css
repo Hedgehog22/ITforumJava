@@ -1,0 +1,178 @@
+@charset "UTF-8";
+
+/* Small account pages: login, change password, result.
+ *   Loaded after base.css. One narrow column, centered vertically, text left-aligned. */
+
+:root {
+    --page-width: 380px;
+}
+
+body {
+    justify-content: center;
+}
+
+.container {
+    width: 100%;
+    max-width: var(--page-width);
+    margin: 0 auto;
+}
+
+.back-link {
+    margin-bottom: 28px;
+}
+
+.description {
+    margin-top: 10px;
+    color: var(--muted);
+}
+
+/* ---------- form ---------- */
+
+.container form {
+    margin-top: 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.form-group {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-group label {
+    font-size: 14px;
+    font-weight: 500;
+}
+
+/* sits on the same line as the "Password" label */
+.forgot {
+    position: absolute;
+    top: 0;
+    right: 0;
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--muted);
+    text-decoration: none;
+}
+
+.forgot:hover {
+    color: var(--text);
+}
+
+.input-container {
+    position: relative;
+}
+
+.input-container input {
+    padding-right: 72px;
+}
+
+.password-toggle {
+    position: absolute;
+    top: 50%;
+    right: 6px;
+    transform: translateY(-50%);
+    padding: 4px 8px;
+    font: inherit;
+    font-size: 13px;
+    color: var(--muted);
+    background: none;
+    border: 0;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.password-toggle:hover {
+    color: var(--text);
+}
+
+.container form .btn,
+.container > div > .btn {
+    width: 100%;
+    margin-top: 4px;
+}
+
+/* ---------- errors ---------- */
+
+#error-message {
+font-size: 14px;
+color: var(--err);
+}
+
+#error-message:empty {
+display: none;
+}
+
+#errorMessages {
+display: none;   /* shown by script */
+margin: 0;
+}
+
+#errorMessages ul {
+list-style: none;
+}
+
+#errorMessages li + li {
+margin-top: 4px;
+}
+
+/* ---------- result page ---------- */
+
+.welcome-box .btn {
+    margin-top: 28px;
+}
+
+/* ---------- recovery code ---------- */
+
+.code-input {
+    font-family: ui-monospace, "JetBrains Mono", "Cascadia Mono", Consolas, monospace;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.code-input::placeholder {
+    text-transform: none;
+}
+
+.recovery-code {
+    margin-top: 28px;
+    padding: 18px 12px;
+    font-family: ui-monospace, "JetBrains Mono", "Cascadia Mono", Consolas, monospace;
+    font-size: clamp(1.05rem, 5vw, 1.35rem);
+    letter-spacing: 0.08em;
+    text-align: center;
+    border: 1px dashed var(--line-strong);
+    border-radius: var(--radius);
+    user-select: all;
+    overflow-wrap: anywhere;
+}
+
+.code-actions {
+    margin-top: 24px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.code-actions .btn {
+    flex: 1 1 140px;
+    margin-top: 0;
+}
+
+.alt-link {
+    margin-top: 16px;
+    font-size: 14px;
+    color: var(--muted);
+}
+
+.container form + .alt-link {
+    margin-top: 28px;
+}
+
+.alt-link a {
+    color: var(--text);
+    text-underline-offset: 3px;
+}
