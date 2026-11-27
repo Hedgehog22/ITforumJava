@@ -1,0 +1,108 @@
+@charset "UTF-8";
+
+/* Welcome page. Loaded after base.css.
+ *   One column, centered vertically, text left-aligned.
+ *   Warmer neutrals than the rest of the site + a cup with rising steam. */
+
+:root {
+    --page-width: 560px;
+    --bg: #0d0b0a;
+    --text: #efe8e2;
+    --muted: #9c9189;
+    --line-strong: #3a3430;
+    --focus: #b5a89e;
+    --steam: #8a7f78;
+}
+
+body {
+    justify-content: center;
+}
+
+.container {
+    width: 100%;
+    max-width: var(--page-width);
+    margin: 0 auto;
+}
+
+/* ---------- cup + steam ---------- */
+
+.icon {
+    position: relative;
+    width: 56px;
+    height: 56px;
+    margin-bottom: 32px;
+}
+
+.icon img,
+.icon svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.icon::before,
+.icon::after {
+    content: "";
+    position: absolute;
+    top: -16px;
+    width: 2px;
+    height: 16px;
+    border-radius: 2px;
+    background: linear-gradient(to top, var(--steam), transparent);
+    opacity: 0;
+    animation: steam 3.4s ease-in-out infinite;
+}
+
+.icon::before { left: 21px; }
+.icon::after  { left: 31px; animation-delay: 1.7s; }
+
+@keyframes steam {
+    0%   { opacity: 0;   transform: translateY(6px) scaleY(0.6); }
+    35%  { opacity: 0.7; }
+    100% { opacity: 0;   transform: translateY(-10px) scaleY(1.15) translateX(2px); }
+}
+
+/* ---------- text ---------- */
+
+.welcome-box h1 {
+    font-size: clamp(2.25rem, 7vw, 3.25rem);
+    letter-spacing: -0.03em;
+}
+
+.welcome-box .subtitle {
+    margin-top: 16px;
+    max-width: 44ch;
+    font-size: 17px;
+    line-height: 1.6;
+}
+
+/* ---------- buttons ---------- */
+
+.links-container {
+    margin-top: 36px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.links-container .btn:not(.btn-secondary):hover {
+    background: #fff8f2;
+}
+
+@media (max-width: 640px) {
+    .links-container {
+        flex-direction: column;
+    }
+
+    .links-container .btn {
+        width: 100%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .icon::before,
+    .icon::after {
+        animation: none;
+        opacity: 0.4;
+    }
+}
