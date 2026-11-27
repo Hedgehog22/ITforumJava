@@ -1,0 +1,100 @@
+@charset "UTF-8";
+
+/* Topic page. Loaded after base.css.
+   One 720px column: topic → replies → reply form. */
+
+:root {
+    --page-width: 720px;
+}
+
+.back-link {
+    margin-bottom: 28px;
+}
+
+.forum-container {
+    display: flex;
+    flex-direction: column;
+}
+
+/* ---------- topic ---------- */
+
+.forum-container > .forum-card:first-child {
+    padding-bottom: 32px;
+    border-bottom: 1px solid var(--line);
+}
+
+.forum-card h1 {
+    font-size: clamp(1.5rem, 3.5vw, 2rem);
+}
+
+.forum-card h1 + p {
+    margin-top: 16px;
+    line-height: 1.65;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+/* ---------- replies ---------- */
+
+.message-item {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 16px;
+    row-gap: 6px;
+    padding: 20px 0;
+    border-bottom: 1px solid var(--line);
+}
+
+.message-item strong {
+    grid-row: 1;
+    grid-column: 1;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.message-item small {
+    grid-row: 1;
+    grid-column: 2;
+    font-size: 13px;
+    color: var(--faint);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.message-item p {
+    grid-column: 1 / -1;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+/* ---------- reply form ---------- */
+
+.forum-container > .forum-card:last-child {
+    margin-top: 40px;
+}
+
+.message-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.message-form label {
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.message-form textarea {
+    min-height: 140px;
+}
+
+.message-form .btn {
+    align-self: flex-start;
+    margin-top: 4px;
+}
+
+@media (max-width: 640px) {
+    .message-form .btn {
+        align-self: stretch;
+    }
+}

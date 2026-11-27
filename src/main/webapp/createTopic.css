@@ -1,0 +1,73 @@
+@charset "UTF-8";
+
+/* Create topic page. Loaded after base.css. */
+
+.forum-card {
+    border-top: 1px solid var(--line);
+}
+
+/* label on the left, field on the right */
+.form-group {
+    --label-col: 200px;
+    display: grid;
+    grid-template-columns: var(--label-col) 1fr;
+    gap: 24px;
+    padding: 24px 0;
+    border-bottom: 1px solid var(--line);
+}
+
+.form-group > * {
+    min-width: 0;
+}
+
+.form-group label {
+    padding-top: 10px;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+textarea {
+    min-height: 220px;
+}
+
+.forum-card .btn,
+.response {
+    margin-left: calc(200px + 24px);
+}
+
+.forum-card .btn {
+    margin-top: 24px;
+}
+
+.response {
+    margin-top: 14px;
+    font-size: 14px;
+}
+
+.response:empty {
+    display: none;
+}
+
+.response.success { color: var(--ok); }
+.response.error   { color: var(--err); }
+
+@media (max-width: 640px) {
+    .form-group {
+        grid-template-columns: 1fr;
+        gap: 8px;
+        padding: 20px 0;
+    }
+
+    .form-group label {
+        padding-top: 0;
+    }
+
+    .forum-card .btn {
+        width: 100%;
+    }
+
+    .forum-card .btn,
+    .response {
+        margin-left: 0;
+    }
+}

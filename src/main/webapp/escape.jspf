@@ -1,0 +1,25 @@
+<%!
+    /**
+     * HTML-escape any value before printing it into the page.
+     * Use for everything that comes from the user, the URL or the database,
+     * e.g. h(rs.getString("NAME")) inside an expression tag.
+     * Safe both in text and inside "double-quoted" attributes.
+     */
+    static String h(Object value) {
+        if (value == null) return "";
+        String s = value.toString();
+        StringBuilder out = new StringBuilder(s.length() + 16);
+        for (int i = 0; i < s.length(); i++) {
+            char c = s.charAt(i);
+            switch (c) {
+                case '&':  out.append("&amp;");  break;
+                case '<':  out.append("&lt;");   break;
+                case '>':  out.append("&gt;");   break;
+                case '"':  out.append("&quot;"); break;
+                case '\'': out.append("&#39;");  break;
+                default:   out.append(c);
+            }
+        }
+        return out.toString();
+    }
+%>
