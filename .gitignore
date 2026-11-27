@@ -1,0 +1,29 @@
+# Local settings and secrets
+.env
+
+# Build output
+build/
+*.class
+
+# Eclipse project files
+.classpath
+.project
+.settings/
+
+# Third-party downloads (not part of the source)
+*.tar.gz
+*.zip
+
+# Music tracks: no rights to publish them, see src/main/webapp/audio/README.md
+src/main/webapp/audio/*.mp3
+
+# Older library versions that are not used
+src/main/webapp/WEB-INF/lib/gson-2.11.0.jar
+src/main/webapp/WEB-INF/lib/mariadb-java-client-3.5.1.jar
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/
